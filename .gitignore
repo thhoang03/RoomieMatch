@@ -1,0 +1,31 @@
+# Build artifacts
+bin/
+obj/
+out/
+publish/
+
+# IDE & OS
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.DS_Store
+Thumbs.db
+
+# Local databases & uploads
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+src/RoomieMatch.Web/wwwroot/uploads/
+
+# Secrets (never commit!)
+appsettings.Local.json
+appsettings.Secrets.json
+secrets.json
+
+# Test results & coverage
+TestResults/
+coverage/
+*.trx

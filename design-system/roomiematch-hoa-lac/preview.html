@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoomieMatch Hòa Lạc — Design System Preview</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--color-background);
+      color: var(--color-foreground);
+      line-height: 1.55;
+    }
+    .hero {
+      background: var(--gradient-brand);
+      color: #fff;
+      padding: 40px 24px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 32px 24px; }
+    .hero .container { padding: 0; }
+    h1 { font-family: var(--font-heading); font-size: clamp(1.75rem, 3vw, 2.5rem); margin: 0 0 8px; font-weight: 800; }
+    h2 { font-family: var(--font-heading); font-size: 1.25rem; margin: 32px 0 12px; font-weight: 700; }
+    .subtitle { margin: 0; opacity: 0.95; max-width: 680px; font-size: 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .swatch { background: var(--color-card); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .swatch-color { height: 68px; display: flex; align-items: flex-end; padding: 8px 12px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+    .swatch-meta { padding: 10px 12px; font-size: 13px; }
+    .swatch-meta strong { display: block; }
+    .swatch-meta span { color: var(--color-muted-foreground); font-size: 12px; }
+    .card {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      transition: box-shadow var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-standard);
+    }
+    .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: var(--radius-full);
+      font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+    .b-vip { background: var(--brand-amber); color: #0F172A; }
+    .b-blue { background: var(--color-blue-tick-bg); color: var(--color-blue-tick); }
+    .b-green { background: var(--color-trust-green-bg); color: var(--color-trust-green); }
+    .b-red { background: var(--color-destructive-bg); color: var(--color-destructive-text); }
+    .b-warn { background: var(--color-warning-bg); color: var(--color-warning); border: 1px solid #FDE68A; border-radius: var(--radius-sm); padding: 10px 12px; font-size: 13px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 10px 18px; border-radius: var(--radius-sm);
+      font-family: var(--font-heading); font-weight: 600; font-size: 14px;
+      cursor: pointer; border: 2px solid transparent;
+      transition: all var(--duration-fast) var(--ease-standard);
+    }
+    .btn-primary { background: var(--color-primary); color: #fff; }
+    .btn-primary:hover { background: var(--color-primary-hover); }
+    .btn-like { background: var(--brand-rose); color: #fff; }
+    .btn-like:hover { background: var(--color-secondary); }
+    .btn-outline { background: transparent; color: var(--color-primary); border-color: var(--color-primary); }
+    .btn-trust { background: var(--color-trust-green); color: #fff; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .price { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.35rem; font-weight: 700; color: var(--color-primary); }
+    .row { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .score {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--color-trust-green-bg); color: var(--color-trust-green);
+      display: grid; place-items: center; font-family: var(--font-mono); font-weight: 700; font-size: 15px;
+      border: 2px solid var(--color-trust-green); flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <h1>RoomieMatch Hòa Lạc — Design System</h1>
+      <p class="subtitle">Hệ thống token sinh từ <code>ui-ux-pro-max-skill</code> (<code>--lang vi</code>) kết hợp bộ nhận diện Vàng → Cam → Hồng/Magenta của RoomieMatch. Toàn bộ cặp màu đã kiểm chứng WCAG 2.1 AA (≥ 4.5:1).</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>1. Bảng màu thương hiệu &amp; ngữ nghĩa</h2>
+    <div class="grid">
+      <div class="swatch"><div class="swatch-color" style="background:#C2410C;color:#fff">#C2410C</div><div class="swatch-meta"><strong>Primary Orange</strong><span>5.18:1 với #FFFFFF</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#E11D48;color:#fff">#E11D48</div><div class="swatch-meta"><strong>Brand Rose / Like</strong><span>4.70:1 với #FFFFFF</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F59E0B;color:#0F172A">#F59E0B</div><div class="swatch-meta"><strong>Amber / Tin VIP</strong><span>8.31:1 với #0F172A</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#047857;color:#fff">#047857</div><div class="swatch-meta"><strong>Trust Green / Escrow</strong><span>5.48:1 với #FFFFFF</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#0369A1;color:#fff">#0369A1</div><div class="swatch-meta"><strong>Blue Tick Verified</strong><span>5.57:1 trên #F0F9FF</span></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#DC2626;color:#fff">#DC2626</div><div class="swatch-meta"><strong>Red Flag / Destructive</strong><span>4.83:1 với #FFFFFF</span></div></div>
+    </div>
+
+    <h2>2. Thẻ mẫu (Phòng trọ &amp; Thẻ quẹt Roommate)</h2>
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+      <article class="card">
+        <div class="badges" style="margin-bottom:12px;">
+          <span class="badge b-vip">Tin VIP</span>
+          <span class="badge b-blue">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+            Tích xanh
+          </span>
+          <span class="mono" style="margin-left:auto;font-size:12px;color:var(--color-muted-foreground)">P201 · Tân Xã</span>
+        </div>
+        <div class="row" style="margin-bottom:8px;">
+          <span class="price">2.800.000đ<span style="font-size:13px;font-weight:500;color:var(--color-muted-foreground)">/tháng</span></span>
+          <span style="font-size:13px;color:var(--color-muted-foreground)">24m² · 1,2km FPT</span>
+        </div>
+        <p style="font-size:13px;color:var(--color-muted-foreground);margin:0 0 12px;">
+          Điện <span class="mono">3.500đ/kWh</span> · Nước <span class="mono">100.000đ</span> · Dịch vụ <span class="mono">80.000đ</span>
+        </p>
+        <div class="b-warn" style="margin-bottom:14px;">
+          <strong>Lưu ý PCCC:</strong> Thông tin an toàn sơ bộ do chủ trọ/CTV ghi nhận (bình chữa cháy, lối thoát hiểm thứ 2).
+        </div>
+        <div class="row">
+          <button class="btn btn-primary focus-ring" type="button" style="flex:1">Đặt cọc giữ chỗ 48h</button>
+          <button class="btn btn-outline focus-ring" type="button">Video 15s</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="row" style="margin-bottom:12px;">
+          <div>
+            <strong style="font-size:1.05rem;">Minh Anh · 20t · ĐH FPT</strong>
+            <div style="font-size:13px;color:var(--color-muted-foreground)">Đã có phòng · Ngủ 23:30 · Không hút thuốc</div>
+          </div>
+          <div class="score" aria-label="Điểm tương thích 86 phần trăm">86%</div>
+        </div>
+        <div class="badges" style="margin-bottom:12px;">
+          <span class="badge b-green">Green Flag: Cùng giờ ngủ</span>
+          <span class="badge b-green">Green Flag: Rất gọn gàng</span>
+          <span class="badge b-red">Red Flag: Khách ngủ lại</span>
+        </div>
+        <div style="background:var(--color-muted);padding:10px 12px;border-radius:var(--radius-sm);font-size:13px;color:var(--color-muted-foreground);margin-bottom:14px;">
+          SĐT &amp; Zalo được ẩn đến khi cả hai <strong>Mutual Match</strong> và đồng ý chia sẻ liên hệ.
+        </div>
+        <div class="row">
+          <button class="btn btn-outline focus-ring" type="button" style="flex:1">Bỏ qua</button>
+          <button class="btn btn-like focus-ring" type="button" style="flex:1">Thích (Like)</button>
+        </div>
+      </article>
+    </div>
+
+    <h2>3. Typography &amp; Escrow Reference</h2>
+    <div class="card">
+      <div class="row" style="flex-wrap:wrap;">
+        <div>
+          <strong style="font-family:var(--font-heading)">Be Vietnam Pro — Tiêu đề &amp; Giao diện</strong>
+          <div style="font-size:14px;color:var(--color-muted-foreground)">Chuẩn dấu tiếng Việt cho 94,2% sinh viên Hòa Lạc không còn lo mâu thuẫn khi ở ghép.</div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:var(--color-muted-foreground)">Mã VietQR / CCCD masked</div>
+          <div class="mono" style="font-weight:600">RM-P201-8F4K · *******1234</div>
+        </div>
+        <button class="btn btn-trust focus-ring" type="button">Xác nhận nhận phòng</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,93 @@
+/* RoomieMatch Hoa Lac — Design System Tokens
+ * Generated via ui-ux-pro-max-skill + RoomieMatch Brand Guidelines (Amber -> Orange -> Rose)
+ * All foreground/background pairs verified >= 4.5:1 (WCAG 2.1 AA)
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* === BRAND GRADIENT (Decorative / Hero / Logo / Match Banner only) === */
+  --brand-amber: #F59E0B;
+  --brand-orange: #EA580C;
+  --brand-rose: #E11D48;
+  --gradient-brand: linear-gradient(135deg, #F59E0B 0%, #EA580C 52%, #E11D48 100%);
+  --gradient-brand-soft: linear-gradient(135deg, #FFFBEB 0%, #FFF7ED 55%, #FFF1F2 100%);
+
+  /* === SEMANTIC COLORS (WCAG AA Verified) === */
+  --color-primary: #C2410C;
+  --color-primary-hover: #9A3412;
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #BE123C;
+  --color-on-secondary: #FFFFFF;
+  --color-accent: #F59E0B;
+  --color-on-accent: #0F172A;
+
+  /* === TRUST, SAFETY & MATCHING SEMANTICS === */
+  --color-trust-green: #047857;
+  --color-trust-green-bg: #ECFDF5;
+  --color-blue-tick: #0369A1;
+  --color-blue-tick-bg: #F0F9FF;
+  --color-warning: #92400E;
+  --color-warning-bg: #FFFBEB;
+  --color-destructive: #DC2626;
+  --color-destructive-text: #B91C1C;
+  --color-destructive-bg: #FEF2F2;
+  --color-on-destructive: #FFFFFF;
+
+  /* === NEUTRALS (Warm Ivory Canvas) === */
+  --color-background: #FFFBF5;
+  --color-foreground: #1C1917;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #1C1917;
+  --color-muted: #FEF3E7;
+  --color-muted-foreground: #57534E;
+  --color-border: #FED7AA;
+  --color-border-subtle: #E7E5E4;
+  --color-ring: #C2410C;
+
+  /* === TYPOGRAPHY (Vietnamese-First) === */
+  --font-heading: "Be Vietnam Pro", "Noto Sans", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", "Noto Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* === SPACING === */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* === RADII === */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-full: 9999px;
+
+  /* === SHADOWS === */
+  --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.05);
+  --shadow-md: 0 4px 12px rgba(194, 65, 12, 0.08), 0 2px 4px rgba(28, 25, 23, 0.05);
+  --shadow-lg: 0 12px 28px rgba(194, 65, 12, 0.12), 0 4px 8px rgba(28, 25, 23, 0.06);
+  --shadow-xl: 0 20px 40px rgba(225, 29, 72, 0.14), 0 8px 16px rgba(28, 25, 23, 0.08);
+
+  /* === MOTION === */
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Reduced motion compliance (ui-ux-pro-max-skill Pre-Delivery Rule) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.focus-ring:focus-visible { outline: 2px solid var(--color-ring); outline-offset: 2px; }

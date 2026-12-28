@@ -1,0 +1,52 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Tìm phòng xác thực & bạn ở ghép hợp lối sống";
+}
+
+<section class="rm-hero">
+    <h1>Phòng đúng thực tế. Bạn ở ghép hợp lối sống.</h1>
+    <p style="max-width:680px;margin:0 0 24px;font-size:1.05rem;opacity:0.96;">
+        Nền tảng SaaS-enabled Marketplace dành riêng cho sinh viên ĐH FPT &amp; ĐHQGHN tại Hòa Lạc.
+        Minh bạch giá &amp; chi phí, video walkthrough 15s, điểm tương thích lối sống 2 tầng và cọc an toàn 48h qua VietQR.
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <a class="rm-btn focus-ring" href="/rooms" style="background:#FFFFFF;color:var(--color-primary);">
+            Tìm phòng xác thực
+        </a>
+        <a class="rm-btn focus-ring" href="/matching" style="background:rgba(255,255,255,0.16);color:#FFFFFF;border-color:rgba(255,255,255,0.65);">
+            Tìm bạn ở ghép
+        </a>
+    </div>
+</section>
+
+<section class="rm-grid-3" aria-label="Số liệu khảo sát thực tế">
+    <article class="rm-card">
+        <div class="tabular-nums" style="font-family:var(--font-mono);font-size:2rem;font-weight:700;color:var(--color-primary);">94,2%</div>
+        <h2 style="font-family:var(--font-heading);font-size:1.05rem;margin:6px 0;">Từng mâu thuẫn khi ở ghép</h2>
+        <p style="margin:0;color:var(--color-muted-foreground);font-size:0.92rem;">
+            Do lệch giờ ngủ, vệ sinh và khách/người yêu. Thuật toán Matching 2 tầng giúp cảnh báo sớm Green/Red Flag.
+        </p>
+    </article>
+
+    <article class="rm-card">
+        <div class="tabular-nums" style="font-family:var(--font-mono);font-size:2rem;font-weight:700;color:var(--color-blue-tick);">48,5%</div>
+        <h2 style="font-family:var(--font-heading);font-size:1.05rem;margin:6px 0;">Gặp ảnh khác xa thực tế</h2>
+        <p style="margin:0;color:var(--color-muted-foreground);font-size:0.92rem;">
+            Khắc phục bằng video walkthrough 15s không cắt ghép, bảng phí minh bạch và nhãn Tích xanh RoomieMatch.
+        </p>
+    </article>
+
+    <article class="rm-card">
+        <div class="tabular-nums" style="font-family:var(--font-mono);font-size:2rem;font-weight:700;color:var(--color-trust-green);">0đ</div>
+        <h2 style="font-family:var(--font-heading);font-size:1.05rem;margin:6px 0;">Miễn phí 100% cho sinh viên</h2>
+        <p style="margin:0;color:var(--color-muted-foreground);font-size:0.92rem;">
+            Bảo chứng cọc 48h qua VietQR và ẩn SĐT/Zalo cho đến khi hai bên đạt Mutual Match &amp; đồng ý chia sẻ.
+        </p>
+    </article>
+</section>
+
+<section class="rm-disclaimer" style="margin-top:24px;">
+    <strong>Trạng thái M0 (Foundation Ready):</strong> Khung Clean Architecture <code>.NET 8</code>, Design System <code>tokens.css</code>,
+    <code>AppDbContext</code> và 3 Shared Interfaces đã sẵn sàng để <strong>Dev 1 / Dev 2 / Dev 3</strong> triển khai song song các phân hệ.
+</section>

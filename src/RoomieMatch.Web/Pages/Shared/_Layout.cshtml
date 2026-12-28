@@ -1,0 +1,62 @@
+﻿@{
+    var path = Context.Request.Path.Value?.ToLowerInvariant() ?? "/";
+    string AriaCurrent(string prefix) =>
+        (prefix == "/" ? path == "/" : path.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+            ? "page" : "false";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — RoomieMatch Hòa Lạc</title>
+    <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <a class="rm-sr-only" href="#main-content">Chuyển tới nội dung chính</a>
+
+    <header class="rm-header">
+        <div class="rm-container rm-nav-inner">
+            <a class="rm-brand focus-ring" href="/">
+                <span class="rm-brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 10.5L12 3l9 7.5" />
+                        <path d="M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9" />
+                        <path d="M12 15.5c-1.8-1.2-2.8-2.3-2.8-3.4a1.6 1.6 0 0 1 2.8-1 1.6 1.6 0 0 1 2.8 1c0 1.1-1 2.2-2.8 3.4Z" />
+                    </svg>
+                </span>
+                <span>RoomieMatch</span>
+            </a>
+
+            <nav class="rm-nav-links" aria-label="Điều hướng chính">
+                <a class="rm-nav-link focus-ring" href="/" aria-current="@AriaCurrent("/")">Trang chủ</a>
+                <a class="rm-nav-link focus-ring" href="/rooms" aria-current="@AriaCurrent("/rooms")">Tìm phòng</a>
+                <a class="rm-nav-link focus-ring" href="/matching" aria-current="@AriaCurrent("/matching")">Ghép bạn</a>
+                <a class="rm-nav-link focus-ring" href="/landlord/dashboard" aria-current="@AriaCurrent("/landlord")">Chủ trọ</a>
+                <a class="rm-btn rm-btn-primary focus-ring" href="/auth/login">Đăng nhập</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" class="rm-main">
+        <div class="rm-container">
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="rm-footer">
+        <div class="rm-container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;">
+            <div>
+                <strong>RoomieMatch Hòa Lạc</strong> — Miễn phí 100% trọn đời cho sinh viên (Tân Xã · Thạch Hòa · Phú Hữu · Bình Yên).
+            </div>
+            <div>
+                <a class="focus-ring" href="/swagger" style="color:var(--color-primary);font-weight:600;text-decoration:none;">API Docs (Swagger)</a>
+            </div>
+        </div>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
