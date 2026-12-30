@@ -1,0 +1,115 @@
+@page "/rooms/{id:guid}"
+@using RoomieMatch.Domain.Listings
+@model RoomieMatch.Web.Pages.Rooms.DetailModel
+@{
+    var room = Model.Room!;
+    ViewData["Title"] = $"Phòng {room.RoomCode} — {room.BoardingHouseName}";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/listings.css" asp-append-version="true" />
+}
+
+<nav aria-label="Breadcrumb" style="margin-bottom:16px;font-size:0.9rem;">
+    <a href="/rooms" class="focus-ring" style="color:var(--color-primary);font-weight:600;text-decoration:none;">← Quay lại danh sách phòng</a>
+</nav>
+
+<div class="rm-detail-grid">
+    <div style="display:flex;flex-direction:column;gap:20px;">
+        <section class="rm-card">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px;">
+                @if (room.IsVipBoosted)
+                {
+                    <span class="rm-badge rm-badge-vip">Tin VIP</span>
+                }
+                @if (room.IsBlueTickVerified)
+                {
+                    <span class="rm-badge rm-badge-blue">Tích xanh RoomieMatch</span>
+                }
+                <span class="rm-badge rm-badge-green">Phòng trống</span>
+            </div>
+
+            <h1 style="margin:0 0 6px;font-family:var(--font-heading);font-size:1.7rem;">
+                <span class="rm-mono">@room.RoomCode</span> · @room.BoardingHouseName
+            </h1>
+            <p style="margin:0 0 16px;color:var(--color-muted-foreground);">
+                @room.AddressDetail (@room.AreaName) · Cách ĐH FPT <strong class="rm-mono">@room.DistanceToFptKm.ToString("0.#") km</strong> · <strong class="rm-mono">@room.AreaSqm.ToString("0.#") m²</strong>
+            </p>
+
+            @if (!string.IsNullOrWhiteSpace(room.WalkthroughVideoUrl))
+            {
+                <video class="rm-detail-video" controls preload="metadata" aria-label="Video walkthrough 15 giây phòng @room.RoomCode">
+                    <source src="@room.WalkthroughVideoUrl" />
+                    Trình duyệt không hỗ trợ phát video walkthrough.
+                </video>
+            }
+
+            @{
+                var images = room.Media.Where(m => m.MediaType == RoomMediaType.Image).ToList();
+            }
+            @if (images.Count > 0)
+            {
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px;">
+                    @foreach (var img in images)
+                    {
+                        <img src="@img.Url" alt="Ảnh phòng @room.RoomCode" loading="lazy"
+                             style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--color-border-subtle);" />
+                    }
+                </div>
+            }
+        </section>
+
+        <section class="rm-card">
+            <h2 style="margin:0 0 12px;font-family:var(--font-heading);font-size:1.2rem;">Bảng phí minh bạch</h2>
+            <table class="rm-fee-table">
+                <tbody>
+                    <tr><th>Giá thuê hàng tháng</th><td class="num">@room.MonthlyRentVnd.ToString("N0")đ</td></tr>
+                    <tr><th>Tiền cọc giữ phòng</th><td class="num">@room.DepositAmountVnd.ToString("N0")đ</td></tr>
+                    <tr><th>Giá điện</th><td class="num">@room.ElectricityRatePerKwh.ToString("N0")đ / kWh</td></tr>
+                    <tr><th>Phí nước</th><td class="num">@room.WaterFeeDescription</td></tr>
+                    <tr><th>Dịch vụ chung &amp; Internet</th><td class="num">@room.ServiceFeeVnd.ToString("N0")đ / tháng</td></tr>
+                    <tr><th>Tiện ích cơ bản</th><td class="num">@(room.HasAc ? "Có điều hòa" : "Chưa ĐH") · @(room.HasWaterHeater ? "Có nóng lạnh" : "Chưa NL")</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="rm-disclaimer" aria-label="Checklist an toàn PCCC sơ bộ">
+            <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;" aria-hidden="true">
+                    <path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Z" />
+                    <path d="M12 8v4M12 16h.01" />
+                </svg>
+                <div>
+                    <strong>@room.SafetyDisclaimer</strong>
+                    @if (room.SafetyInspectedAtUtc.HasValue)
+                    {
+                        <div class="rm-mono" style="font-size:0.8rem;margin-top:2px;">
+                            Ngày kiểm tra gần nhất: @room.SafetyInspectedAtUtc.Value.ToLocalTime().ToString("dd/MM/yyyy")
+                        </div>
+                    }
+                </div>
+            </div>
+            <ul style="margin:0;padding-left:20px;display:grid;gap:4px;">
+                <li>Bình chữa cháy: <strong>@(room.SafetyChecklist.HasFireExtinguisher ? "Có ghi nhận" : "Chưa ghi nhận")</strong></li>
+                <li>Lối thoát hiểm thứ 2: <strong>@(room.SafetyChecklist.HasSecondExit ? "Có ghi nhận" : "Chưa ghi nhận")</strong></li>
+                <li>Khóa vân tay / camera: <strong>@(room.SafetyChecklist.HasFingerprintLock ? "Có ghi nhận" : "Chưa ghi nhận")</strong></li>
+                <li>Khu vực sạc xe điện an toàn: <strong>@(room.SafetyChecklist.HasSafeEvChargingArea ? "Có ghi nhận" : "Chưa ghi nhận")</strong></li>
+            </ul>
+        </section>
+    </div>
+
+    <aside class="rm-sticky-cta">
+        <div class="rm-card">
+            <div class="rm-room-price" style="font-size:1.6rem;">@room.MonthlyRentVnd.ToString("N0")đ<span style="font-size:0.85rem;color:var(--color-muted-foreground);font-weight:500;"> / tháng</span></div>
+            <p style="margin:8px 0 16px;font-size:0.9rem;color:var(--color-muted-foreground);">
+                Tiền cọc được bảo chứng tạm giữ <strong>48 giờ</strong> qua VietQR để bạn kiểm chứng thực tế trước khi ký hợp đồng điện tử 3 bên.
+            </p>
+            <a href="/escrow/@room.Id" class="rm-btn rm-btn-primary focus-ring" style="width:100%;">
+                Đặt cọc giữ chỗ an toàn 48h
+            </a>
+            <p style="margin:10px 0 0;font-size:0.8rem;color:var(--color-trust-green);font-weight:600;text-align:center;">
+                Miễn phí dịch vụ 100% cho sinh viên
+            </p>
+        </div>
+    </aside>
+</div>

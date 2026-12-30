@@ -1,8 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using RoomieMatch.Application.Billing;
 using RoomieMatch.Application.Contracts;
+using RoomieMatch.Application.Listings;
+using RoomieMatch.Infrastructure.Listings;
 using RoomieMatch.Infrastructure.Persistence;
+using RoomieMatch.Infrastructure.Storage;
 using RoomieMatch.Infrastructure.Stubs;
 
 namespace RoomieMatch.Infrastructure;
@@ -49,6 +54,12 @@ public static class DependencyInjection
         IConfiguration configuration)
     {
         _ = configuration;
+        services.AddScoped<ISafeMediaStorage, SafeMediaStorage>();
+        services.AddScoped<ILandlordListingsService, LandlordListingsService>();
+        services.AddScoped<IBillingService, BillingService>();
+        services.AddScoped<IRoomCatalogService, RoomCatalogService>();
+        services.AddScoped<IAdminVerifyService, AdminVerifyService>();
+        services.Replace(ServiceDescriptor.Scoped<IRoomReadService, RoomReadService>());
         return services;
     }
 
