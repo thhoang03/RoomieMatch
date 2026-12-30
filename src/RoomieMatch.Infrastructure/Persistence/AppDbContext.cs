@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using RoomieMatch.Domain.Listings;
 
 namespace RoomieMatch.Infrastructure.Persistence;
 
@@ -14,7 +15,11 @@ public sealed class AppDbContext : DbContext
 
     // [Dev 1] Auth & Matching DbSets will be added here (e.g., AppUsers, StudentLifestyleProfiles, SwipeDecisions, MatchPairs)
 
-    // [Dev 2] Listings & Billing DbSets will be added here (e.g., BoardingHouses, Rooms, MonthlyBills)
+    // [Dev 2] Listings & Billing DbSets
+    public DbSet<BoardingHouse> BoardingHouses => Set<BoardingHouse>();
+    public DbSet<Room> Rooms => Set<Room>();
+    public DbSet<RoomMedia> RoomMedia => Set<RoomMedia>();
+    public DbSet<MonthlyBill> MonthlyBills => Set<MonthlyBill>();
 
     // [Dev 3] Escrow & E-Contract DbSets will be added here (e.g., EscrowTransactions, EscrowAuditLogs, EContracts)
 

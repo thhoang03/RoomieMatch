@@ -4,33 +4,43 @@
     ViewData["Title"] = "Tìm phòng xác thực & bạn ở ghép hợp lối sống";
 }
 
+@section Styles {
+    <link rel="stylesheet" href="~/css/listings.css" asp-append-version="true" />
+}
+
 <section class="rm-hero">
     <h1>Phòng đúng thực tế. Bạn ở ghép hợp lối sống.</h1>
     <p style="max-width:680px;margin:0 0 24px;font-size:1.05rem;opacity:0.96;">
-        Nền tảng SaaS-enabled Marketplace dành riêng cho sinh viên ĐH FPT &amp; ĐHQGHN tại Hòa Lạc.
-        Minh bạch giá &amp; chi phí, video walkthrough 15s, điểm tương thích lối sống 2 tầng và cọc an toàn 48h qua VietQR.
+        Nền tảng dành riêng cho sinh viên ĐH FPT &amp; ĐHQGHN tại Hòa Lạc (Tân Xã · Thạch Hòa · Phú Hữu · Bình Yên).
+        Minh bạch giá &amp; phí, video walkthrough 15s, điểm tương thích lối sống 2 tầng và cọc an toàn 48h qua VietQR.
     </p>
     <div style="display:flex;flex-wrap:wrap;gap:12px;">
         <a class="rm-btn focus-ring" href="/rooms" style="background:#FFFFFF;color:var(--color-primary);">
-            Tìm phòng xác thực
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+            </svg>
+            <span>Tìm phòng xác thực</span>
         </a>
         <a class="rm-btn focus-ring" href="/matching" style="background:rgba(255,255,255,0.16);color:#FFFFFF;border-color:rgba(255,255,255,0.65);">
-            Tìm bạn ở ghép
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Tìm bạn ở ghép</span>
         </a>
     </div>
 </section>
 
-<section class="rm-grid-3" aria-label="Số liệu khảo sát thực tế">
+<section class="rm-grid-3" aria-label="Số liệu khảo sát thực địa n bằng 68">
     <article class="rm-card">
-        <div class="tabular-nums" style="font-family:var(--font-mono);font-size:2rem;font-weight:700;color:var(--color-primary);">94,2%</div>
+        <div class="rm-mono" style="font-size:2rem;font-weight:700;color:var(--color-primary);">94,2%</div>
         <h2 style="font-family:var(--font-heading);font-size:1.05rem;margin:6px 0;">Từng mâu thuẫn khi ở ghép</h2>
         <p style="margin:0;color:var(--color-muted-foreground);font-size:0.92rem;">
-            Do lệch giờ ngủ, vệ sinh và khách/người yêu. Thuật toán Matching 2 tầng giúp cảnh báo sớm Green/Red Flag.
+            Khảo sát thực địa (n=68): lệch giờ ngủ, vệ sinh và khách. Matching 2 tầng cảnh báo sớm Green/Red Flag.
         </p>
     </article>
 
     <article class="rm-card">
-        <div class="tabular-nums" style="font-family:var(--font-mono);font-size:2rem;font-weight:700;color:var(--color-blue-tick);">48,5%</div>
+        <div class="rm-mono" style="font-size:2rem;font-weight:700;color:var(--color-blue-tick);">48,5%</div>
         <h2 style="font-family:var(--font-heading);font-size:1.05rem;margin:6px 0;">Gặp ảnh khác xa thực tế</h2>
         <p style="margin:0;color:var(--color-muted-foreground);font-size:0.92rem;">
             Khắc phục bằng video walkthrough 15s không cắt ghép, bảng phí minh bạch và nhãn Tích xanh RoomieMatch.
@@ -38,15 +48,64 @@
     </article>
 
     <article class="rm-card">
-        <div class="tabular-nums" style="font-family:var(--font-mono);font-size:2rem;font-weight:700;color:var(--color-trust-green);">0đ</div>
+        <div class="rm-mono" style="font-size:2rem;font-weight:700;color:var(--color-trust-green);">0đ</div>
         <h2 style="font-family:var(--font-heading);font-size:1.05rem;margin:6px 0;">Miễn phí 100% cho sinh viên</h2>
         <p style="margin:0;color:var(--color-muted-foreground);font-size:0.92rem;">
-            Bảo chứng cọc 48h qua VietQR và ẩn SĐT/Zalo cho đến khi hai bên đạt Mutual Match &amp; đồng ý chia sẻ.
+            Trọn đời miễn phí tìm phòng &amp; ghép bạn. Bảo chứng cọc 48h qua VietQR, ẩn SĐT/Zalo đến khi Mutual Match.
         </p>
     </article>
 </section>
 
-<section class="rm-disclaimer" style="margin-top:24px;">
-    <strong>Trạng thái M0 (Foundation Ready):</strong> Khung Clean Architecture <code>.NET 8</code>, Design System <code>tokens.css</code>,
-    <code>AppDbContext</code> và 3 Shared Interfaces đã sẵn sàng để <strong>Dev 1 / Dev 2 / Dev 3</strong> triển khai song song các phân hệ.
+<section class="rm-section" aria-label="Phản hồi từ sinh viên và chủ trọ Hòa Lạc">
+    <div class="rm-section-head">
+        <div>
+            <h2>Chia sẻ từ cộng đồng Hòa Lạc</h2>
+            <p class="rm-page-subtitle">Không tự động chuyển slide — dùng nút mũi tên hoặc phím ← / → để xem từng phản hồi.</p>
+        </div>
+        <div class="rm-carousel-controls">
+            <button type="button" class="rm-icon-btn focus-ring" data-carousel-prev aria-label="Xem phản hồi trước">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6" />
+                </svg>
+            </button>
+            <button type="button" class="rm-icon-btn focus-ring" data-carousel-next aria-label="Xem phản hồi tiếp theo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="rm-testimonial-track" data-testimonial-track tabindex="0" aria-label="Danh sách phản hồi">
+        <article class="rm-testimonial-card is-active" data-testimonial-card>
+            <p class="rm-quote">“Trước toàn gặp ảnh góc rộng 0.5x khác xa phòng thật. Xem video 15s và bảng điện nước ghi rõ ngay trên thẻ yên tâm hơn hẳn.”</p>
+            <div class="rm-quote-author">Minh Anh · SV K18 ĐH FPT (Tân Xã)</div>
+        </article>
+        <article class="rm-testimonial-card" data-testimonial-card>
+            <p class="rm-quote">“Bài hỏi 8 câu làm chưa tới 1 phút mà lọc ra được bạn ngủ cùng giờ, không hút thuốc. Không còn cảnh nhắn SĐT tràn lan trên group.”</p>
+            <div class="rm-quote-author">Đức Huy · SV ĐHQGHN (Thạch Hòa)</div>
+        </article>
+        <article class="rm-testimonial-card" data-testimonial-card>
+            <p class="rm-quote">“Phòng vừa kín là gạt trạng thái ẩn khỏi sàn ngay, khỏi bị gọi hỏi liên tục. Tính tiền điện nước copy gửi Zalo cực nhanh.”</p>
+            <div class="rm-quote-author">Cô Hạnh · Chủ nhà trọ (Bình Yên)</div>
+        </article>
+    </div>
+    <p class="rm-sr-only" role="status" aria-atomic="true" data-carousel-status></p>
 </section>
+
+<section class="rm-card rm-section" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--gradient-brand-soft);">
+    <div>
+        <h2 style="margin:0 0 4px;font-family:var(--font-heading);font-size:1.3rem;">Sẵn sàng chuyển trọ an tâm tại Hòa Lạc?</h2>
+        <p style="margin:0;color:var(--color-muted-foreground);font-size:0.95rem;">
+            Sinh viên luôn miễn phí 100%. Chủ trọ quản lý phòng trống real-time &amp; đăng tin chỉ với 1 click.
+        </p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a class="rm-btn rm-btn-primary focus-ring" href="/rooms">Xem phòng đang trống</a>
+        <a class="rm-btn rm-btn-outline focus-ring" href="/landlord/dashboard">Dành cho chủ trọ</a>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/listings.js" asp-append-version="true"></script>
+}

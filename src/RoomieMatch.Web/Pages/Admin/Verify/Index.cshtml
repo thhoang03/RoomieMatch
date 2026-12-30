@@ -1,0 +1,103 @@
+@page "/admin/verify"
+@model RoomieMatch.Web.Pages.Admin.Verify.IndexModel
+@{
+    ViewData["Title"] = "Hàng đợi duyệt Tích xanh RoomieMatch";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/listings.css" asp-append-version="true" />
+}
+
+<div class="rm-page-header">
+    <div>
+        <h1>Hàng đợi duyệt Tích xanh (60.000đ)</h1>
+        <p class="rm-page-subtitle">Kiểm tra video walkthrough 15s (≤ 30 MB) trước khi cấp Tích xanh và ghi ngày khảo sát an toàn sơ bộ.</p>
+    </div>
+    <span class="rm-badge rm-badge-blue rm-mono">@Model.Queue.Count phòng chờ duyệt</span>
+</div>
+
+<div id="admin-feedback" role="status" aria-live="polite"></div>
+
+<div class="rm-disclaimer" style="margin-bottom:16px;">
+    <strong>Lưu ý pháp lý PCCC:</strong> Sau khi duyệt, hệ thống chỉ hiển thị nhãn <em>"@Model.SafetyDisclaimer"</em>.
+</div>
+
+@if (!Model.IsAuthorizedAdmin)
+{
+    <div class="rm-alert rm-alert-info" role="alert">
+        Khu vực này dành riêng cho <strong>Admin / CTV Xác thực</strong>. Vui lòng <a href="/auth/login" style="color:var(--color-blue-tick);font-weight:700;">đăng nhập với quyền Admin</a> để duyệt Tích xanh.
+    </div>
+}
+else if (Model.Queue.Count == 0)
+{
+    <div class="rm-empty">
+        <h2 style="margin:0 0 6px;color:var(--color-foreground);">Không còn phòng nào chờ duyệt</h2>
+        <p style="margin:0;">Tất cả phòng đã được kiểm tra Tích xanh.</p>
+    </div>
+}
+else
+{
+    <div class="rm-rooms-grid">
+        @foreach (var item in Model.Queue)
+        {
+            <article class="rm-card" style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                    <strong class="rm-mono" style="font-size:1.1rem;">@item.RoomCode</strong>
+                    <span class="rm-badge rm-badge-warn rm-mono">Phí: @item.VerificationFeeVnd.ToString("N0")đ</span>
+                </div>
+                <div style="font-size:0.9rem;color:var(--color-muted-foreground);">
+                    @item.BoardingHouseName · @item.AreaName · <span class="rm-mono">@item.MonthlyRentVnd.ToString("N0")đ/tháng</span>
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(item.WalkthroughVideoUrl))
+                {
+                    <video class="rm-detail-video" controls preload="metadata" aria-label="Video xem trước phòng @item.RoomCode">
+                        <source src="@item.WalkthroughVideoUrl" />
+                    </video>
+                }
+                else
+                {
+                    <div class="rm-empty" style="padding:20px;">Chưa có video walkthrough 15s</div>
+                }
+
+                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
+                    <button type="button" class="rm-btn rm-btn-primary rm-btn-sm focus-ring" data-verify-room="@item.Id">
+                        Cấp Tích xanh
+                    </button>
+                    <button type="button" class="rm-btn rm-btn-outline rm-btn-sm focus-ring" data-vip-room="@item.Id">
+                        Kích hoạt VIP 30 ngày (@item.VipBoostFeeVnd.ToString("N0")đ)
+                    </button>
+                </div>
+            </article>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script>
+        (function () {
+            const box = document.getElementById("admin-feedback");
+            function notify(kind, text) {
+                if (box) box.innerHTML = `<div class="rm-alert rm-alert-${kind}">${text}</div>`;
+            }
+            document.querySelectorAll("[data-verify-room]").forEach((btn) => {
+                btn.addEventListener("click", async () => {
+                    const id = btn.getAttribute("data-verify-room");
+                    const resp = await fetch(`/api/v1/admin/rooms/${id}/verify-blue-tick`, { method: "POST" });
+                    if (resp.ok) { notify("success", "Đã cấp Tích xanh và ghi nhận ngày khảo sát!"); setTimeout(() => location.reload(), 600); }
+                    else { notify("error", "Không thể duyệt phòng. Vui lòng kiểm tra quyền Admin."); }
+                });
+            });
+            document.querySelectorAll("[data-vip-room]").forEach((btn) => {
+                btn.addEventListener("click", async () => {
+                    const id = btn.getAttribute("data-vip-room");
+                    const resp = await fetch(`/api/v1/admin/rooms/${id}/activate-vip`, {
+                        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ durationDays: 30 })
+                    });
+                    if (resp.ok) { notify("success", "Đã kích hoạt gói Tin VIP 30 ngày!"); setTimeout(() => location.reload(), 600); }
+                    else { notify("error", "Không thể kích hoạt VIP."); }
+                });
+            });
+        })();
+    </script>
+}
